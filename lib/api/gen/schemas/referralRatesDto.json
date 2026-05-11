@@ -1,0 +1,1 @@
+{"type":"object","properties":{"layer1":{"type":"number","example":0.2},"layer2":{"type":"number","example":0.03},"layer3":{"type":"number","example":0.02}},"required":["layer1","layer2","layer3"],"x-readme-ref-name":"ReferralRatesDto"}

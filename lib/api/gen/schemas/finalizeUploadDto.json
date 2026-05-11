@@ -1,0 +1,1 @@
+{"type":"object","properties":{"key":{"type":"string","description":"Object key returned from /presign."},"filename":{"type":"string","description":"Original filename.","example":"vibes.png"}},"required":["key","filename"],"x-readme-ref-name":"FinalizeUploadDto"}

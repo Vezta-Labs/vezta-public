@@ -1,0 +1,1 @@
+{"type":"object","properties":{"token":{"type":"string","description":"Expo push token","example":"ExponentPushToken[xxxxxx]"},"platform":{"type":"string","description":"Device platform","enum":["ios","android"]},"deviceId":{"type":"string","description":"Unique device identifier"}},"required":["token","platform","deviceId"],"x-readme-ref-name":"RegisterDeviceDto"}

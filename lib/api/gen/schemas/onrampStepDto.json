@@ -1,0 +1,1 @@
+{"type":"object","properties":{"name":{"type":"string","example":"payment_initiated","description":"Step name"},"completed":{"type":"boolean","example":true,"description":"Whether the step is completed"}},"required":["name","completed"],"x-readme-ref-name":"OnrampStepDto"}

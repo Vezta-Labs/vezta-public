@@ -1,0 +1,1 @@
+{"type":"object","properties":{"serializedTx":{"type":"string","description":"Base64-encoded VersionedTransaction signed by Phantom (fee payer). The backend adds the SubWallet signature and submits."},"lastValidBlockHeight":{"type":"number","description":"Last valid block height from when the tx was built"}},"required":["serializedTx"],"x-readme-ref-name":"ConfirmDflowOrderDto"}

@@ -1,0 +1,1 @@
+{"type":"object","properties":{"feature":{"type":"string","description":"Feature identifier","example":"price_alert"}},"required":["feature"],"x-readme-ref-name":"FeatureUseDto"}

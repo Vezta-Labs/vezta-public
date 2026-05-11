@@ -1,0 +1,1 @@
+{"type":"object","properties":{"marketId":{"type":"string","example":"b1e2c3d4-5678-9abc-def0-1234567890ab","description":"Market identifier"},"amount":{"type":"number","example":50,"description":"Amount of USDC to split into outcome token pairs"}},"required":["marketId","amount"],"x-readme-ref-name":"SplitRequestDto"}

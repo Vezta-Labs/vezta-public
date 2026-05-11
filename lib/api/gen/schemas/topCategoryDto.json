@@ -1,0 +1,1 @@
+{"type":"object","properties":{"category":{"type":"string","example":"Crypto","description":"Market category name"},"volume":{"type":"number","example":85000,"description":"Total volume traded in this category"},"pnl":{"type":"number","example":12500.5,"description":"Total PnL in this category"}},"required":["category","volume","pnl"],"x-readme-ref-name":"TopCategoryDto"}

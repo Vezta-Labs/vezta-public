@@ -1,0 +1,1 @@
+{"type":"object","properties":{"usdc":{"type":"string","example":"1250.00","description":"USDC balance"},"positions":{"type":"number","example":3,"description":"Number of active positions"},"sol":{"type":"string","example":"0.012","description":"SOL balance (Solana only) for DFlow trading gas"}},"required":["usdc"],"x-readme-ref-name":"SubWalletBalanceDto"}

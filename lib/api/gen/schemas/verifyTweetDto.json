@@ -1,0 +1,1 @@
+{"type":"object","properties":{"email":{"type":"string","example":"user@example.com","description":"Waitlist email address"},"tweetUrl":{"type":"string","example":"https://x.com/user/status/123456","description":"URL of the tweet mentioning @vezta_io"}},"required":["email","tweetUrl"],"x-readme-ref-name":"VerifyTweetDto"}

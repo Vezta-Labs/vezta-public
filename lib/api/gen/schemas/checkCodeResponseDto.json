@@ -1,0 +1,1 @@
+{"type":"object","properties":{"code":{"type":"string","example":"MYCODE"},"available":{"type":"boolean","example":true}},"required":["code","available"],"x-readme-ref-name":"CheckCodeResponseDto"}

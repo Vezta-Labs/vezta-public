@@ -1,0 +1,1 @@
+{"type":"object","properties":{"twitter":{"type":"object","example":"https://twitter.com/whaletrader","description":"Twitter profile URL"},"farcaster":{"type":"object","example":"https://farcaster.xyz/whaletrader","description":"Farcaster profile URL"}},"x-readme-ref-name":"SocialLinksDto"}

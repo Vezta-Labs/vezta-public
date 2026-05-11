@@ -1,0 +1,1 @@
+{"type":"object","properties":{"usdc":{"type":"string","example":"2500.00","description":"USDC balance on the chain"},"positions":{"type":"number","example":5,"description":"Number of open positions on the chain"}},"required":["usdc","positions"],"x-readme-ref-name":"ChainBalanceDto"}

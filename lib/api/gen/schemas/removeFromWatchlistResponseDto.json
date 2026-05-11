@@ -1,0 +1,1 @@
+{"type":"object","properties":{"removed":{"type":"boolean","example":true,"description":"Whether the market was removed"},"marketId":{"type":"string","example":"mkt_xyz789","description":"Market identifier"}},"required":["removed","marketId"],"x-readme-ref-name":"RemoveFromWatchlistResponseDto"}

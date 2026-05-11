@@ -1,0 +1,1 @@
+{"type":"object","properties":{"email":{"type":"string","example":"user@example.com","description":"Email address to verify"}},"required":["email"],"x-readme-ref-name":"VerifyEmailDto"}

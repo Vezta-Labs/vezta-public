@@ -1,0 +1,21 @@
+export const mockBubbleMapData = {
+  nodes: [
+    { id: "1", label: "Trump 2028", size: 120, x: 500, y: 400, color: "#22C55E" },
+    { id: "2", label: "Bitcoin $150K", size: 95, x: 320, y: 280, color: "#22C55E" },
+    { id: "3", label: "Fed Rate Cut", size: 80, x: 680, y: 350, color: "#EF4444" },
+    { id: "4", label: "World Cup Winner", size: 88, x: 420, y: 520, color: "#22C55E" },
+    { id: "5", label: "ETH ETF Approval", size: 72, x: 240, y: 420, color: "#8C8C8C" },
+    { id: "6", label: "SpaceX Orbit", size: 65, x: 580, y: 220, color: "#22C55E" },
+    { id: "7", label: "GPT-5 Release", size: 90, x: 380, y: 180, color: "#EF4444" },
+    { id: "8", label: "Solana ATH", size: 85, x: 620, y: 480, color: "#22C55E" },
+    { id: "9", label: "Oil $100", size: 55, x: 180, y: 320, color: "#8C8C8C" },
+    { id: "10", label: "NBA Champion", size: 78, x: 740, y: 380, color: "#22C55E" },
+    { id: "11", label: "Recession 2026", size: 70, x: 290, y: 550, color: "#EF4444" },
+    { id: "12", label: "AI Regulation", size: 62, x: 460, y: 300, color: "#8C8C8C" },
+    { id: "13", label: "Election Senate", size: 75, x: 540, y: 600, color: "#22C55E" },
+    { id: "14", label: "Climate Summit", size: 58, x: 200, y: 480, color: "#8C8C8C" },
+    { id: "15", label: "Stablecoin Bill", size: 68, x: 720, y: 260, color: "#EF4444" },
+    { id: "16", label: "Olympics 2028", size: 82, x: 350, y: 340, color: "#22C55E" },
+    { id: "17", label: "Rates Hold", size: 50, x: 600, y: 140, color: "#8C8C8C" },
+  ],
+}

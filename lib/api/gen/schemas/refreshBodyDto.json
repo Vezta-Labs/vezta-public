@@ -1,0 +1,1 @@
+{"type":"object","properties":{"refreshToken":{"type":"string","example":"a1b2c3d4...","description":"Refresh token (for mobile clients that cannot use httpOnly cookies)"}},"x-readme-ref-name":"RefreshBodyDto"}

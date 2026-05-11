@@ -1,0 +1,1 @@
+{"type":"object","properties":{"defaultOrderType":{"type":"string","example":"market","description":"Default order type"},"slippageTolerance":{"type":"number","example":0.5,"description":"Slippage tolerance percentage"}},"x-readme-ref-name":"OnboardingPreferencesDto"}

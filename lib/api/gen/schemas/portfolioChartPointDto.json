@@ -1,0 +1,1 @@
+{"type":"object","properties":{"date":{"type":"string","example":"2026-03-01T00:00:00.000Z","description":"Data point timestamp"},"value":{"type":"number","example":11800,"description":"Portfolio value at this point"}},"required":["date","value"],"x-readme-ref-name":"PortfolioChartPointDto"}

@@ -1,0 +1,1 @@
+{"type":"object","properties":{"code":{"type":"string","example":"MYCODE","description":"Custom referral code (4-12 alphanumeric chars)"}},"required":["code"],"x-readme-ref-name":"SetCustomCodeDto"}

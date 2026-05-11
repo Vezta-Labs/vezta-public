@@ -1,0 +1,1 @@
+{"type":"object","properties":{"tier":{"type":"number","example":1,"enum":[1,2,3]},"volume":{"type":"number","example":0},"nextTierAt":{"type":"object","example":10000}},"required":["tier","volume"],"x-readme-ref-name":"ReferralVolumeTierDto"}

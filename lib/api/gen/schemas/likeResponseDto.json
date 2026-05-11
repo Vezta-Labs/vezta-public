@@ -1,0 +1,1 @@
+{"type":"object","properties":{"liked":{"type":"boolean","example":true,"description":"Whether the comment is now liked"},"likes":{"type":"number","example":13,"description":"Updated like count"}},"required":["liked","likes"],"x-readme-ref-name":"LikeResponseDto"}

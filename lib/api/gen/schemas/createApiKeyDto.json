@@ -1,0 +1,1 @@
+{"type":"object","properties":{"label":{"type":"string","example":"Trading Bot","description":"Label for the API key"}},"required":["label"],"x-readme-ref-name":"CreateApiKeyDto"}

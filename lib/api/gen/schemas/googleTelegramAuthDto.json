@@ -1,0 +1,1 @@
+{"type":"object","properties":{"idToken":{"type":"string","description":"Google ID token obtained from Google Identity Services"},"initData":{"type":"string","description":"Raw initData string from Telegram.WebApp.initData"}},"required":["idToken","initData"],"x-readme-ref-name":"GoogleTelegramAuthDto"}

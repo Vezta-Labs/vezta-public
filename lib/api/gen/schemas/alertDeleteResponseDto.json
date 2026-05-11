@@ -1,0 +1,1 @@
+{"type":"object","properties":{"deleted":{"type":"boolean","example":true,"description":"Whether the alert was deleted successfully"}},"required":["deleted"],"x-readme-ref-name":"AlertDeleteResponseDto"}

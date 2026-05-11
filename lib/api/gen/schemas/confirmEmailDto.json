@@ -1,0 +1,1 @@
+{"type":"object","properties":{"email":{"type":"string","example":"user@example.com","description":"Email address to confirm"},"code":{"type":"string","example":"482901","description":"Verification code sent to email"}},"required":["email","code"],"x-readme-ref-name":"ConfirmEmailDto"}

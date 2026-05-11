@@ -1,0 +1,171 @@
+# Vezta Frontend
+
+This file provides guidance when working with code in this repository.
+
+## Project Overview
+
+**Vezta Terminal** is a prediction market trading terminal that aggregates markets from Polymarket and Kalshi into a Jupiter/Axiom-style trading interface with Lite and Pro tiers. This repo is the **Next.js frontend** — one of three independent projects (see workspace root). The design file (`design.pen`) contains 80+ screens and 50 reusable components designed via Pencil MCP tools.
+
+## Commands
+
+```bash
+pnpm dev              # Next.js dev server on port 3000 (uses --webpack flag for WASM compat)
+pnpm build            # Production build (standard Turbopack, no --webpack)
+pnpm lint             # ESLint via next lint (eslint-config-next defaults, no custom rules)
+pnpm test             # vitest run
+pnpm test -- --testPathPattern=<pattern>  # Run a single test file
+pnpm test -- --coverage                   # Run with v8 coverage report
+pnpm generate         # Kubb: generate API client, types, Zod schemas, React Query hooks from OpenAPI
+pnpm generate:watch   # Kubb: same as above, watches for spec changes
+```
+
+Package manager is **pnpm**. **Important:** `pnpm dev` uses `--webpack` for WASM compatibility (wallet libraries). `pnpm build` uses Turbopack (no `--webpack`). Do not mix these up.
+
+## Application Architecture
+
+**Next.js 16 App Router** (React 19, Tailwind v4, strict TypeScript) with three route groups:
+
+- `app/(landing)/` — Public marketing page (1440px max-width)
+- `app/(dashboard)/` — Main app wrapped in `AppLayout` (Navbar + BottomStatusBar + content)
+- `app/(auth)/` — Auth pages (login, onboarding, access-key) — no shell chrome
+
+### Provider Chain (root layout)
+
+`ThemeProvider` (dark mode forced) → `QueryProvider` (TanStack Query v5, 5min staleTime, 10min gcTime, no window refetch, no retry on 401) → `AuthProvider` (session restore via refresh token) → `WalletProvider` (Solana: ConnectionProvider + Phantom/Solflare/Coinbase adapters) → `WsProvider` (Socket.IO + Jotai atoms) → `TooltipProvider` → children + `Toaster` (sonner, bottom-right)
+
+Providers live in `providers/` (not `components/providers/`).
+
+### Dashboard Layout
+
+`AppLayout` (`components/layout/app-layout.tsx`): full-viewport flex column with 48px Navbar, scrollable main area, 32px BottomStatusBar. Terminal screens use 1920px max-width; standalone pages (Portfolio, Events, Rewards) use 1440px.
+
+### Middleware Routing
+
+`middleware.ts` delegates to `proxy.ts` for auth-based routing (tested via `middleware.test.ts`):
+- **Protected routes** (require `logged_in` cookie = `"1"`): `/portfolio`, `/settings`, `/copy`, `/rewards` — redirects to `/login?redirect=...` if missing
+- **Auth routes** (redirect if authenticated): `/login`, `/access-key` — redirects to `/terminal` if `logged_in` cookie present
+- **Public routes** (always accessible): `/`, `/waitlist`, `/onboarding`, `/terminal`, `/markets`, `/market`, `/top-traders`, `/events`, `/event`, `/trackers`, `/help`, `/monitor`, `/ai-signals`
+
+### Code Organization
+
+Business logic lives in `features/{domain}/components/`, not flat. Domains: `markets`, `portfolio`, `social`, `monitor`, `settings`, `rewards`, `events`, `overlays`, `terminal`, `auth`.
+
+| Layer | Location | Purpose |
+|-------|----------|---------|
+| Pages | `app/` | Route definitions, compose feature components |
+| Features | `features/{domain}/components/` | Domain-specific UI components |
+| UI Primitives | `components/ui/` | shadcn/ui (new-york style) + custom components |
+| Layout | `components/layout/` | AppLayout, Navbar, BottomStatusBar |
+| State Components | `components/states/` | Skeletons, empty states, error states |
+| Types | `lib/types/` | TypeScript interfaces (Market, Portfolio, Leaderboard, etc.) |
+| Mock Data | `lib/mock/` | Screen data for demo — pages import directly and pass as props |
+| API Layer | `lib/api/` | Fetch client (`client.ts`), auth state (`auth.ts`), generated code (`gen/`) |
+| WebSocket | `lib/ws/` | Jotai-based real-time provider with market subscriptions |
+| Hooks | `hooks/` | use-data-freshness, use-media-query, use-order-form, use-previous-value, use-simulated-updates, use-tick-direction, use-trading-mode, use-wallet-auth |
+| Test Utilities | `test-utils/` | `createQueryWrapper()` (TanStack Query) and `TestProvider` (Jotai) for component tests |
+| Constants | `lib/constants.ts` | Categories, volume filters, timeframes, nav items |
+| Utilities | `lib/utils.ts` | `cn()`, formatUsd, formatUsdExact, formatPercent, formatPrice, shortenAddress, timeAgo |
+
+### API Integration Layer
+
+**API Client** (`lib/api/client.ts`): Custom fetch wrapper with Bearer token auth, automatic 401 refresh-and-retry, typed `ApiClientError`. Base URL from `NEXT_PUBLIC_API_URL` (default: `http://localhost:3001/api/v1`).
+
+**Auth State** (`lib/api/auth.ts`): In-memory access token (avoids XSS via localStorage). httpOnly `refresh_token` cookie managed by backend. Exports `refreshAccessToken()`, `verifyWalletSignature()`, `getNonce()`, and a pub/sub `onAuthChange` listener for cross-tab sync.
+
+**Kubb Code Generation** (`kubb.config.ts`): OpenAPI spec → generates into `lib/api/gen/`:
+- `models/` — TypeScript interfaces (enums as const, string dates)
+- `zod/` — Zod validation schemas
+- `client/` — Typed fetch client functions
+- `hooks/` — TanStack Query v5 hooks (grouped by tag, suspense enabled)
+
+Input source: `OPENAPI_PATH` env var or `http://localhost:3001/docs-json`. Always regenerate (`pnpm generate`) after backend API changes. **Note:** Kubb only generates offset-based pagination — cursor-based infinite queries must be wrapped manually in feature hooks using `useInfiniteQuery`.
+
+**Kubb fetch alias** (`next.config.ts`): Both webpack and turbopack alias `@kubb/plugin-client/clients/fetch` → `lib/api/kubb-fetch.ts`. This means all generated hooks automatically get Bearer token injection, 401 auto-refresh-and-retry, and `credentials: 'include'` for cookies — without hand-editing generated code.
+
+### WebSocket Real-Time
+
+`WsProvider` (`lib/ws/provider.tsx`): Socket.IO v4 client wrapped in Jotai atoms. Connects to `/ws` namespace with WebSocket-only transport and exponential backoff reconnection (1s → 30s max). Auto-connects when authenticated, disconnects on logout.
+- **Global subscriptions:** `user:orders`, `user:notifications`, `monitor:signals`
+- **Per-market hook:** `useMarketSubscription(marketId)` for prices, orderbook, trades
+- **Status:** tracked via `wsStatusAtom`
+
+### State Management
+
+- **Zustand** — `features/terminal/store/use-terminal-sidebar-store.ts` (sidebar panel order/visibility)
+- **Jotai** — WebSocket atoms (`lib/ws/`), available for additional real-time state
+- Component-local state via `useState` for tabs, filters, sort, modals
+- URL-based state via route params (`/market/[slug]`)
+
+### Testing Infrastructure
+
+**Vitest** (`vitest.config.mts`): jsdom environment, globals enabled, CSS disabled. Coverage via v8 with thresholds: 80% statements/lines/functions, 75% branches. Coverage includes `lib/`, `hooks/`, `features/`, `components/`, `middleware.ts` — excludes `lib/api/gen/` and `lib/mock/`.
+
+**MSW** (`src/mocks/`): Mock Service Worker intercepts all network requests during tests. `onUnhandledRequest: 'error'` means unmocked API calls fail tests. Handlers in `src/mocks/handlers/`: alerts, comments, events, leaderboard, markets, notifications, portfolio, rewards, user. Node server in `src/mocks/node.ts`.
+
+**Test wrappers:**
+- `test-utils/query-wrapper.tsx` — Creates fresh `QueryClient` per test (TanStack Query)
+- `test-utils/jotai-wrapper.tsx` — Jotai `Provider` wrapper for atom tests
+- `__mocks__/zustand.ts` — Auto-reset all Zustand stores between tests via `vitest.setup.ts`
+
+**Playwright E2E** (`playwright.config.ts`): Tests in `e2e/` directory, Chromium only, base URL `http://localhost:3000`. Dev server must be started manually — Playwright does not start it.
+
+### Environment Variables
+
+| Variable | Default | Purpose |
+|----------|---------|---------|
+| `NEXT_PUBLIC_API_URL` | `http://localhost:3001/api/v1` | Backend API base URL |
+| `NEXT_PUBLIC_WS_URL` | `ws://localhost:3001` | WebSocket endpoint |
+| `OPENAPI_PATH` | `http://localhost:3001/docs-json` | Kubb OpenAPI spec source |
+| `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` | — | Reown WalletConnect project ID |
+| `NEXT_PUBLIC_SOLANA_RPC_URL` | mainnet-beta | Solana RPC endpoint |
+| `NEXT_PUBLIC_SOLANA_NETWORK` | mainnet-beta | Solana network selection |
+| `BACKEND_URL` | `https://backend.vezta.io` | Backend URL for `next.config.ts` API proxy rewrite |
+
+## Design System
+
+- Dark mode only (forced via ThemeProvider), lime-green accent `#D4FF2B` (`bg-primary`/`text-primary`)
+- Fonts: Space Grotesk (`--font-display`) for headings/UI, JetBrains Mono (`--font-mono`) for prices/data
+- shadcn/ui with `new-york` style, `neutral` base color, sharp corners, RSC enabled
+- Green (`text-success` `#22C55E`) = YES/Buy/Profit; Red (`text-destructive` `#EF4444`) = NO/Sell/Loss
+- `cn()` utility from `lib/utils.ts` (clsx + tailwind-merge)
+- Icons from `lucide-react`
+- Path alias: `@/` maps to project root
+- CSS variables defined in `app/globals.css` via `@theme` block
+
+## Design File (Pencil MCP)
+
+The `design.pen` file contains all UI designs. **Never use `Read` or `Grep` on `.pen` files** — contents are encrypted and only accessible through Pencil MCP tools (`get_editor_state`, `batch_get`, `batch_design`, `get_screenshot`, `snapshot_layout`).
+
+Key constraints: frames use flexbox (no absolute positioning), font variables don't work (use literal `"Space Grotesk"` or `"JetBrains Mono"`), max 25 operations per `batch_design` call.
+
+## Key Documentation
+
+- `docs/DESIGN_SPEC.md` — Comprehensive 150+ section design specification (primary design reference)
+- `docs/FEATURES.md` — Feature requirements with Lite vs Pro tier breakdown
+- `docs/ACCESS_KEY_REFERRAL_POINT.md` — Access key and referral system spec
+- `plans/` — Implementation phase plans
+
+### Notable Visualization Dependencies
+
+3D globe (`@react-three/fiber`, `@react-three/drei`, `react-globe.gl`), GSAP animations (`gsap`, `@gsap/react`), financial charts (`lightweight-charts`), data charts (`recharts`), drag-and-drop (`@dnd-kit/*`), number animations (`@number-flow/react`).
+
+## Gotchas
+
+- **`react-resizable-panels` v4:** Size props require string percentages (`"23%"`), not bare numbers (`23`). Using numbers silently breaks layout.
+- **Remote images:** `next.config.ts` only allows `polymarket-upload.s3.us-east-2.amazonaws.com` and `*.kalshi.com` — add new domains there before using `<Image>` with external URLs.
+- **`lib/api/gen/`:** Never hand-edit — fully regenerated by `pnpm generate` with `clean: true`.
+- **No `tailwind.config.js`:** Tailwind v4 uses CSS-first config via `@theme` block in `app/globals.css` and `@tailwindcss/postcss` plugin only.
+- **Root `.png` files:** 130+ screenshot files in the project root are design audit artifacts — not application code. Ignore them.
+- **`refetchOnWindowFocus: false`:** TanStack Query is configured to NOT refetch on tab focus. Intentional for a trading terminal.
+- **Two-cookie auth system:** Backend sets httpOnly `refresh_token` cookie; frontend sets non-httpOnly `logged_in=1` cookie for middleware route protection.
+- **API client 401 retry:** `lib/api/client.ts` uses a promise lock to prevent multiple simultaneous token refreshes.
+- **Deployment-first verification:** Do not run local test suites by default; verify behavior via deployed environment config and infrastructure checks unless explicitly asked to test locally.
+- **Infra tooling baseline:** `gh` CLI auth, SSH aliases (`vezta-staging`, `vezta-production`), and Vercel project access (`vezta-fe-dev`, `vezta-fe`) are available and should be used for environment validation tasks.
+
+## Design Principles
+
+- **Top nav bar, not sidebar** — follows TradeFox/Axiom/Jupiter pattern
+- **Table-based market browsing** — full-width sortable tables with inline sparklines
+- **Green YES / Red NO** — consistent color coding everywhere
+- **Non-scrolling terminal layout** for market detail (fixed viewport panels)
+- **1920px** for terminal screens, **1440px** for standalone pages

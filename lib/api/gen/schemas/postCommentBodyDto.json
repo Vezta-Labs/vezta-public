@@ -1,0 +1,1 @@
+{"type":"object","properties":{"content":{"type":"string","description":"Comment content","example":"This market is going to resolve YES for sure."}},"x-readme-ref-name":"PostCommentBodyDto"}

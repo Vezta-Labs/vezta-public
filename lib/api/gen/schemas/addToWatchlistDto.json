@@ -1,0 +1,1 @@
+{"type":"object","properties":{"marketId":{"type":"string","example":"mkt_xyz789","description":"Market identifier to add"}},"required":["marketId"],"x-readme-ref-name":"AddToWatchlistDto"}

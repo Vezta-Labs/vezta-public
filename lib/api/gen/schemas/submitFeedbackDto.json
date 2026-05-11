@@ -1,0 +1,1 @@
+{"type":"object","properties":{"alertId":{"type":"string","description":"Alert ID being flagged"},"vote":{"type":"string","enum":["fp","real"]},"source":{"type":"string","enum":["telegram","in-app","push"]}},"required":["alertId","vote","source"],"x-readme-ref-name":"SubmitFeedbackDto"}

@@ -1,0 +1,1 @@
+{"type":"object","properties":{"layer1":{"type":"array","items":{"type":"string"}}},"required":["layer1"],"x-readme-ref-name":"ReferralTreeResponseDto"}

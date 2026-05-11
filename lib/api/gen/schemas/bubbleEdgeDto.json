@@ -1,0 +1,1 @@
+{"type":"object","properties":{"source":{"type":"string","example":"node_1","description":"Source node ID"},"target":{"type":"string","example":"node_2","description":"Target node ID"},"strength":{"type":"number","example":0.75,"description":"Edge strength (0-1) representing trading correlation"}},"required":["source","target","strength"],"x-readme-ref-name":"BubbleEdgeDto"}

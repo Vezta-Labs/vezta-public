@@ -1,0 +1,1 @@
+{"type":"object","properties":{"marketTicker":{"type":"string","example":"KXBALANCEPOWERCOMBO-27FEB-DR"},"position":{"type":"number","example":301},"pnl":{"type":"number","example":-451500}},"required":["marketTicker","position"],"x-readme-ref-name":"KalshiMarketHoldingDto"}

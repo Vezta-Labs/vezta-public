@@ -1,0 +1,485 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #000000;
+  --color-background-subtle: #0A0A0A;
+  --color-foreground: #FFFFFF;
+  --color-primary: #D4FF2B;
+  --color-primary-foreground: #000000;
+  --color-primary-tint-20: #D4FF2B33;
+  --color-primary-tint-40: #D4FF2B66;
+  --color-card: #111111;
+  --color-card-elevated: #141414;
+  --color-card-foreground: #FFFFFF;
+  --color-secondary: #1A1A1A;
+  --color-secondary-foreground: #FFFFFF;
+  --color-border: #262626;
+  --color-border-hover: #404040;
+  --color-muted: #1A1A1A;
+  --color-muted-foreground: #8C8C8C;
+  --color-success: #22C55E;
+  --color-destructive: #EF4444;
+  --color-destructive-foreground: #FFFFFF;
+  --color-warning: #F6851B;
+  --color-info: #3B82F6;
+  --color-accent: #1A1A1A;
+  --color-accent-foreground: #FFFFFF;
+  --color-popover: #111111;
+  --color-popover-foreground: #FFFFFF;
+  --color-overlay: #00000080;
+  --color-input: #262626;
+  --color-input-focus: #D4FF2B66;
+  --color-ring: #D4FF2B;
+  --color-subtle: #080808;
+  --color-row-alt: #0A0A0A;
+  --color-input-bg: #0D0D0D;
+  --color-input-border: #333333;
+  --color-sidebar-background: #111111;
+  --color-sidebar-foreground: #FFFFFF;
+  --color-sidebar-primary: #D4FF2B;
+  --color-sidebar-primary-foreground: #000000;
+  --color-sidebar-accent: #1A1A1A;
+  --color-sidebar-accent-foreground: #FFFFFF;
+  --color-sidebar-border: #262626;
+  --color-sidebar-ring: #D4FF2B;
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --animate-marquee: marquee 60s linear infinite;
+  --animate-marquee-slow: marquee 60s linear infinite;
+  --animate-row-new: row-new 1.2s ease-out;
+  --animate-feed-bump: feed-bump-glow 2s ease-out forwards;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+html {
+  font-size: 110%;
+}
+
+html,
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-display);
+  overscroll-behavior: none;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+button,
+a,
+[role="button"] {
+  cursor: pointer;
+}
+
+button:hover,
+a:hover,
+[role="button"]:hover {
+  opacity: 0.8;
+}
+
+button:disabled,
+a[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Custom scrollbar styles for dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-hover);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+/* Line clamp utilities for multi-line text truncation */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* ── Real-Time UX Animations ── */
+
+@keyframes tick-flash-primary {
+  0%   { background-color: rgba(212, 255, 43, 0.40); }
+  70%  { background-color: rgba(212, 255, 43, 0.32); }
+  100% { background-color: transparent; }
+}
+@keyframes tick-flash-green {
+  0%   { background-color: rgba(34, 192, 92, 0.40); }
+  70%  { background-color: rgba(34, 192, 92, 0.32); }
+  100% { background-color: transparent; }
+}
+@keyframes tick-flash-red {
+  0%   { background-color: rgba(239, 68, 68, 0.36); }
+  70%  { background-color: rgba(239, 68, 68, 0.28); }
+  100% { background-color: transparent; }
+}
+
+.tick-flash-primary[data-tick="up"],
+.tick-flash-primary[data-tick="down"] {
+  animation: tick-flash-primary 1400ms ease-out;
+  border-radius: 3px;
+  padding: 1px 4px;
+  margin: -1px -4px;
+}
+
+.tick-flash-directional[data-tick="up"] {
+  animation: tick-flash-green 1400ms ease-out;
+  border-radius: 3px;
+  padding: 1px 4px;
+  margin: -1px -4px;
+}
+.tick-flash-directional[data-tick="down"] {
+  animation: tick-flash-red 1400ms ease-out;
+  border-radius: 3px;
+  padding: 1px 4px;
+  margin: -1px -4px;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes scale-bounce {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.15);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes row-new {
+  0% {
+    background-color: rgba(212, 255, 43, 0.12);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* ── Feed Item Bump Glow (pump.fun style) ── */
+@keyframes feed-bump-glow {
+  0% {
+    box-shadow: inset 0 0 20px rgba(212, 255, 43, 0.08), 0 0 12px rgba(212, 255, 43, 0.06);
+  }
+  30% {
+    box-shadow: inset 0 0 12px rgba(212, 255, 43, 0.04), 0 0 6px rgba(212, 255, 43, 0.03);
+  }
+  100% {
+    box-shadow: none;
+  }
+}
+
+.feed-item-glow {
+  animation: feed-bump-glow 2s ease-out forwards;
+}
+
+/* ── Flame flicker (red) for "Hot" sort indicator ── */
+@keyframes flame-flicker {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+    filter: drop-shadow(0 0 2px rgba(239, 68, 68, 0.55)) drop-shadow(0 0 4px rgba(239, 68, 68, 0.3));
+  }
+  25% {
+    transform: scale(1.1) translateY(-0.5px);
+    filter: drop-shadow(0 0 3px rgba(239, 68, 68, 0.75)) drop-shadow(0 0 6px rgba(239, 68, 68, 0.45));
+  }
+  50% {
+    transform: scale(0.94) translateY(0.5px);
+    filter: drop-shadow(0 0 1.5px rgba(239, 68, 68, 0.45)) drop-shadow(0 0 3px rgba(239, 68, 68, 0.25));
+  }
+  75% {
+    transform: scale(1.05) translateY(-0.3px);
+    filter: drop-shadow(0 0 2.5px rgba(239, 68, 68, 0.65)) drop-shadow(0 0 5px rgba(239, 68, 68, 0.35));
+  }
+}
+
+.flame-flicker {
+  animation: flame-flicker 1.6s ease-in-out infinite;
+  transform-origin: 50% 100%;
+  color: #EF4444;
+}
+
+/* ── Curtain Reveal: Continuous color-shifting bars ── */
+@keyframes curtain-color-shift {
+  0% {
+    background: linear-gradient(
+      180deg,
+      hsla(var(--bar-h1), var(--bar-s), var(--bar-l3), var(--bar-o)) 0%,
+      hsla(var(--bar-h1), var(--bar-s), var(--bar-l1), var(--bar-o)) 30%,
+      hsla(var(--bar-h1), var(--bar-s), var(--bar-l2), var(--bar-o)) 50%,
+      hsla(var(--bar-h1), var(--bar-s), var(--bar-l1), var(--bar-o)) 70%,
+      hsla(var(--bar-h1), var(--bar-s), var(--bar-l3), var(--bar-o)) 100%
+    );
+    box-shadow: var(--bar-glow);
+  }
+  33% {
+    background: linear-gradient(
+      180deg,
+      hsla(var(--bar-h2), var(--bar-s), var(--bar-l2), var(--bar-o)) 0%,
+      hsla(var(--bar-h2), var(--bar-s), var(--bar-l1), var(--bar-o)) 25%,
+      hsla(var(--bar-h2), var(--bar-s), var(--bar-l3), var(--bar-o)) 50%,
+      hsla(var(--bar-h2), var(--bar-s), var(--bar-l2), var(--bar-o)) 75%,
+      hsla(var(--bar-h2), var(--bar-s), var(--bar-l1), var(--bar-o)) 100%
+    );
+    box-shadow: var(--bar-glow);
+  }
+  66% {
+    background: linear-gradient(
+      180deg,
+      hsla(var(--bar-h3), var(--bar-s), var(--bar-l1), var(--bar-o)) 0%,
+      hsla(var(--bar-h3), var(--bar-s), var(--bar-l3), var(--bar-o)) 30%,
+      hsla(var(--bar-h3), var(--bar-s), var(--bar-l2), var(--bar-o)) 55%,
+      hsla(var(--bar-h3), var(--bar-s), var(--bar-l1), var(--bar-o)) 80%,
+      hsla(var(--bar-h3), var(--bar-s), var(--bar-l3), var(--bar-o)) 100%
+    );
+    box-shadow: var(--bar-glow);
+  }
+  100% {
+    background: linear-gradient(
+      180deg,
+      hsla(var(--bar-h1), var(--bar-s), var(--bar-l3), var(--bar-o)) 0%,
+      hsla(var(--bar-h1), var(--bar-s), var(--bar-l1), var(--bar-o)) 30%,
+      hsla(var(--bar-h1), var(--bar-s), var(--bar-l2), var(--bar-o)) 50%,
+      hsla(var(--bar-h1), var(--bar-s), var(--bar-l1), var(--bar-o)) 70%,
+      hsla(var(--bar-h1), var(--bar-s), var(--bar-l3), var(--bar-o)) 100%
+    );
+    box-shadow: var(--bar-glow);
+  }
+}
+
+.curtain-bar-animate {
+  animation: curtain-color-shift var(--bar-dur) var(--bar-delay) ease-in-out infinite;
+}
+
+/* ── Landing CTA: Floating gradient blob ── */
+@keyframes cta-drift-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+/* ── Landing CTA: Grid trace running lines ── */
+@keyframes grid-trace-h {
+  0% { left: -15%; opacity: 0; }
+  5% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { left: 115%; opacity: 0; }
+}
+@keyframes grid-trace-v {
+  0% { top: -15%; opacity: 0; }
+  5% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 115%; opacity: 0; }
+}
+
+/* ── Landing CTA: Headline diagonal light sweep ── */
+.cta-headline-shine {
+  background: linear-gradient(
+    -45deg,
+    #ffffff 0%,
+    #ffffff 35%,
+    #D4FF2B 46%,
+    #e5ff66 50%,
+    #D4FF2B 54%,
+    #ffffff 65%,
+    #ffffff 100%
+  );
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: cta-text-shine 6s ease-in-out infinite;
+}
+
+@keyframes cta-text-shine {
+  0%, 100% { background-position: 100% 0%; }
+  50% { background-position: 0% 100%; }
+}
+
+/* ── Landing Features: Shooting star ── */
+@keyframes shooting-star {
+  0% {
+    transform: rotate(var(--star-angle, -28deg)) translateX(0);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--star-angle, -28deg)) translateX(-100vw);
+    opacity: 0;
+  }
+}
+
+/* ── Feature Neural: Dashed ring rotation ── */
+@keyframes neural-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ── Wallet connect running border ── */
+@keyframes wallet-border-spin {
+  from { --wallet-border-angle: 0deg; }
+  to { --wallet-border-angle: 360deg; }
+}
+
+@property --wallet-border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.wallet-border-spin {
+  animation: wallet-border-spin 1.5s linear infinite;
+  background: conic-gradient(
+    from var(--wallet-border-angle),
+    transparent 0%,
+    #D4FF2B 25%,
+    transparent 50%
+  );
+}
+
+/* ── Mobile: Safe area insets & touch optimizations ── */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
+/* Touch scrolling for horizontal scrollable areas */
+.scroll-touch {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+/* Hide scrollbar utility */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Analytics chart hover transitions — applied on the actual SVG paths
+   Recharts renders, since style props on <Area>/<Bar> don't reach them. */
+.analytics-chart-root .recharts-area-area,
+.analytics-chart-root .recharts-area-curve,
+.analytics-chart-root .recharts-bar-rectangle path {
+  transition:
+    fill-opacity 350ms cubic-bezier(0.4, 0, 0.2, 1),
+    stroke-opacity 350ms cubic-bezier(0.4, 0, 0.2, 1),
+    stroke-width 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.analytics-chart-root linearGradient stop {
+  transition: stop-opacity 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Global: suppress browser focus rings on all charts ──
+   Recharts SVG internals receive focus on double-click, showing an
+   unwanted ring (--color-ring). Matches the portfolio-chart wrapper
+   suppression pattern globally. */
+.recharts-wrapper :focus,
+.recharts-wrapper :focus-visible,
+.recharts-surface:focus,
+.recharts-surface:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-tick="up"],
+  [data-tick="down"],
+  .animate-pulse-dot,
+  .animate-scale-bounce,
+  .animate-row-new,
+  .feed-item-glow {
+    animation: none !important;
+  }
+  .analytics-chart-root .recharts-area-area,
+  .analytics-chart-root .recharts-area-curve,
+  .analytics-chart-root .recharts-bar-rectangle path,
+  .analytics-chart-root linearGradient stop {
+    transition: none !important;
+  }
+}
+
+/* ── Vezta Cascade Loader ── */
+.vz-cascade__shard {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: vz-cascade 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.vz-cascade__c { animation-delay: 0s;    transform-origin: 49% 65%; }
+.vz-cascade__a { animation-delay: -0.18s; transform-origin: 25% 34%; }
+.vz-cascade__b { animation-delay: -0.36s; transform-origin: 78% 26%; }
+
+@keyframes vz-cascade {
+  0%   { opacity: 0; transform: translateY(14px) scale(0.96); }
+  15%  { opacity: 1; transform: translateY(0)    scale(1); }
+  80%  { opacity: 1; transform: translateY(0)    scale(1); }
+  92%  { opacity: 0; transform: translateY(0)    scale(1); }
+  100% { opacity: 0; transform: translateY(14px) scale(0.96); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vz-cascade__shard { animation: none; opacity: 1; transform: none; }
+}

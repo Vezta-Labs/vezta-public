@@ -1,0 +1,1 @@
+{"type":"object","properties":{"label":{"type":"string","example":"X"},"type":{"type":"string","example":"source","enum":["source","level","category"]},"icon":{"type":"string","example":"x"},"color":{"type":"string","example":"text-destructive"}},"required":["label","type"],"x-readme-ref-name":"FeedTagDto"}

@@ -1,0 +1,1 @@
+{"type":"object","properties":{"type":{"type":"string","example":"passport","enum":["passport","drivers_license","national_id"],"description":"Document type"},"side":{"type":"string","example":"front","enum":["front","back"],"description":"Document side"}},"required":["type","side"],"x-readme-ref-name":"UploadDocumentDto"}

@@ -1,0 +1,1 @@
+{"type":"object","properties":{"mimeType":{"type":"string","description":"MIME type of the image to upload.","enum":["image/png","image/jpeg","image/webp"],"example":"image/png"},"sizeBytes":{"type":"number","description":"Expected image size in bytes. Must be 1..8 MiB.","example":1500000}},"required":["mimeType","sizeBytes"],"x-readme-ref-name":"PresignUploadDto"}

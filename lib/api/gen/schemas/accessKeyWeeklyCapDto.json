@@ -1,0 +1,1 @@
+{"type":"object","properties":{"earned":{"type":"number","example":0},"max":{"type":"number","example":1}},"required":["earned","max"],"x-readme-ref-name":"AccessKeyWeeklyCapDto"}

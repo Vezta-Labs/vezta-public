@@ -1,0 +1,1 @@
+{"type":"object","properties":{"email":{"type":"string","example":"user@example.com","description":"Email address to join the waitlist"},"referralCode":{"type":"string","example":"WZ4K7M","description":"Referral code from another user"}},"required":["email"],"x-readme-ref-name":"JoinWaitlistDto"}

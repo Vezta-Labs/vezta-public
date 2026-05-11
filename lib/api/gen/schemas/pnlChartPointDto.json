@@ -1,0 +1,1 @@
+{"type":"object","properties":{"date":{"type":"string","example":"2026-03-01","description":"Date of the data point"},"pnl":{"type":"number","example":1250.75,"description":"Cumulative PnL at this date"}},"required":["date","pnl"],"x-readme-ref-name":"PnlChartPointDto"}

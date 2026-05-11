@@ -1,0 +1,1 @@
+{"type":"object","properties":{"category":{"type":"string","example":"Sports"},"value":{"type":"number","example":619940400}},"required":["category","value"],"x-readme-ref-name":"KalshiCategoryMetricDto"}

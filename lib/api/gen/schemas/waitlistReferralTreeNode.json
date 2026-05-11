@@ -1,0 +1,1 @@
+{"type":"object","properties":{"email":{"type":"string"},"layer":{"type":"number"},"totalPoints":{"type":"number"},"joinedAt":{"type":"string"},"children":{"type":"array","items":{"$ref":"#/components/schemas/WaitlistReferralTreeNode"}}},"required":["email","layer","totalPoints","joinedAt"],"x-readme-ref-name":"WaitlistReferralTreeNode"}

@@ -1,0 +1,1 @@
+{"type":"object","properties":{"chain":{"type":"string","example":"polygon","description":"Chain"},"usdc":{"type":"string","example":"1250.00","description":"USDC balance"},"positions":{"type":"number","example":3,"description":"Number of active positions"}},"required":["chain","usdc","positions"],"x-readme-ref-name":"SubWalletBalanceResponseDto"}

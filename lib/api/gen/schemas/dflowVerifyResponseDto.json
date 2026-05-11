@@ -1,0 +1,1 @@
+{"type":"object","properties":{"verified":{"type":"boolean","description":"Whether the wallet address has completed DFlow Proof KYC","example":false}},"required":["verified"],"x-readme-ref-name":"DflowVerifyResponseDto"}

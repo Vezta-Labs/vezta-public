@@ -1,0 +1,1 @@
+{"type":"object","properties":{"verified":{"type":"boolean","example":true,"description":"Whether the tweet was verified"},"message":{"type":"string","example":"Tweet verified! Check your email for your access key."}},"required":["verified","message"],"x-readme-ref-name":"VerifyTweetResponseDto"}

@@ -1,0 +1,1 @@
+{"type":"object","properties":{"currentVolume":{"type":"number","example":0},"nextKeyAt":{"type":"number","example":50}},"required":["currentVolume","nextKeyAt"],"x-readme-ref-name":"AccessKeyEarnProgressDto"}

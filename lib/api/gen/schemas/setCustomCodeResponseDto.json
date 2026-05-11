@@ -1,0 +1,1 @@
+{"type":"object","properties":{"code":{"type":"string","example":"MYCODE"},"updated":{"type":"boolean","example":true}},"required":["code","updated"],"x-readme-ref-name":"SetCustomCodeResponseDto"}

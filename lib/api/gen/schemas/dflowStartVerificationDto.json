@@ -1,0 +1,1 @@
+{"type":"object","properties":{"redirectUri":{"type":"string","description":"HTTPS URL to redirect to after KYC is complete","example":"https://vezta.io/market/some-market"},"email":{"type":"string","description":"Optional email address to pre-fill in the DFlow Proof form","example":"user@example.com"}},"required":["redirectUri"],"x-readme-ref-name":"DflowStartVerificationDto"}

@@ -1,0 +1,1 @@
+{"type":"object","properties":{"destination":{"type":"string","example":"7xKXtg2CW87d97sRXZ...Z6","description":"Destination Solana wallet address"},"amount":{"type":"string","example":"0.01","description":"SOL amount to withdraw, or \"max\" to withdraw all minus gas reserve"}},"required":["destination","amount"],"x-readme-ref-name":"WithdrawSolDto"}

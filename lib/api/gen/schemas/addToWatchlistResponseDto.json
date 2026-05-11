@@ -1,0 +1,1 @@
+{"type":"object","properties":{"added":{"type":"boolean","example":true,"description":"Whether the market was added"},"marketId":{"type":"string","example":"mkt_xyz789","description":"Market identifier"}},"required":["added","marketId"],"x-readme-ref-name":"AddToWatchlistResponseDto"}

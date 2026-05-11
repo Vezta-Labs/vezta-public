@@ -1,0 +1,1 @@
+{"type":"object","properties":{"dailyWithdrawal":{"type":"string","example":"10000.00","description":"Daily withdrawal limit"},"monthlyWithdrawal":{"type":"string","example":"50000.00","description":"Monthly withdrawal limit"}},"required":["dailyWithdrawal","monthlyWithdrawal"],"x-readme-ref-name":"KycLimitsDto"}

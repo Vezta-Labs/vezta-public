@@ -1,0 +1,1 @@
+{"type":"object","properties":{"position":{"type":"number","example":1548,"description":"Position in the waitlist"},"status":{"type":"string","example":"PENDING_TWEET","description":"Current waitlist status"},"message":{"type":"string","example":"You are on the waitlist"}},"required":["position","status","message"],"x-readme-ref-name":"WaitlistStatusResponseDto"}

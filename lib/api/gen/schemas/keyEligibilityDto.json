@@ -1,0 +1,1 @@
+{"type":"object","properties":{"eligible":{"type":"boolean","example":true},"reason":{"type":"string","example":"Need $50 volume"}},"required":["eligible"],"x-readme-ref-name":"KeyEligibilityDto"}

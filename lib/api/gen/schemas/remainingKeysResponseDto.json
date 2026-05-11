@@ -1,0 +1,1 @@
+{"type":"object","properties":{"remaining":{"type":"number","example":500}},"required":["remaining"],"x-readme-ref-name":"RemainingKeysResponseDto"}

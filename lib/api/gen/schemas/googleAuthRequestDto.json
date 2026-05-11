@@ -1,0 +1,1 @@
+{"type":"object","properties":{"accessToken":{"type":"string","example":"ya29.a0AfH6SM...","description":"Google OAuth access token from popup flow"},"deviceFingerprint":{"type":"string","description":"Device fingerprint for abuse detection"}},"required":["accessToken"],"x-readme-ref-name":"GoogleAuthRequestDto"}

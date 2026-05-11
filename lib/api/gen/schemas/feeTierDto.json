@@ -1,0 +1,1 @@
+{"type":"object","properties":{"name":{"type":"string","example":"Silver"},"discount":{"type":"number","example":0.1},"feeRate":{"type":"number","example":0.00855},"nextTier":{"type":"object","example":"Gold"},"volumeNeeded":{"type":"object","example":100000}},"required":["name","discount","feeRate"],"x-readme-ref-name":"FeeTierDto"}

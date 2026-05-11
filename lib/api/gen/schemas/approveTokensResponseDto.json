@@ -1,0 +1,1 @@
+{"type":"object","properties":{"approved":{"type":"boolean","example":true,"description":"Whether approvals were set"},"txHash":{"type":"string","example":"0x...","description":"Approval transaction hash"},"message":{"type":"string","example":"Token approvals set successfully"}},"required":["approved","message"],"x-readme-ref-name":"ApproveTokensResponseDto"}

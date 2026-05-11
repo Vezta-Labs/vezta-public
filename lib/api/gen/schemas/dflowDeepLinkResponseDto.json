@@ -1,0 +1,1 @@
+{"type":"object","properties":{"deepLink":{"type":"string","description":"DFlow Proof KYC deep link URL","example":"https://dflow.net/proof?wallet=...&signature=...&timestamp=...&redirect_uri=..."}},"required":["deepLink"],"x-readme-ref-name":"DflowDeepLinkResponseDto"}

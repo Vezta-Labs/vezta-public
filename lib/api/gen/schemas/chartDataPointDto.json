@@ -1,0 +1,1 @@
+{"type":"object","properties":{"date":{"type":"string","example":"2026-03-01T12:00:00.000Z"},"probability":{"type":"number","example":0.55}},"required":["date","probability"],"x-readme-ref-name":"ChartDataPointDto"}

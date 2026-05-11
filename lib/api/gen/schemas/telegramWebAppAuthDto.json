@@ -1,0 +1,1 @@
+{"type":"object","properties":{"initData":{"type":"string","description":"Raw initData string from Telegram.WebApp.initData"}},"required":["initData"],"x-readme-ref-name":"TelegramWebAppAuthDto"}

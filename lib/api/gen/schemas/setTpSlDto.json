@@ -1,0 +1,1 @@
+{"type":"object","properties":{"takeProfit":{"type":"number","example":0.85,"description":"Take profit price"},"stopLoss":{"type":"number","example":0.45,"description":"Stop loss price"}},"x-readme-ref-name":"SetTpSlDto"}

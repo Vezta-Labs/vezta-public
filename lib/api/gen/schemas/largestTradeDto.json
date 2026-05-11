@@ -1,0 +1,1 @@
+{"type":"object","properties":{"amount":{"type":"number","example":2500000,"description":"Trade amount in USD"},"market":{"type":"string","example":"Will Trump win 2028?","description":"Market title"},"timestamp":{"type":"string","example":"2026-03-12T10:30:00Z","description":"Trade timestamp"}},"required":["amount","market","timestamp"],"x-readme-ref-name":"LargestTradeDto"}
